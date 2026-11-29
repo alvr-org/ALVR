@@ -147,13 +147,13 @@ pub extern "C" fn alvr_log(level: AlvrLogLevel, message: *const c_char) {
 #[unsafe(no_mangle)]
 #[cfg_attr(not(debug_assertions), expect(unused_variables))]
 pub extern "C" fn alvr_dbg_client_impl(message: *const c_char) {
-    alvr_common::dbg_client_impl!("{}", unsafe { CStr::from_ptr(message) }.to_str().unwrap())
+    alvr_common::dbg_client_impl!("{}", unsafe { CStr::from_ptr(message) }.to_str().unwrap());
 }
 
 #[unsafe(no_mangle)]
 #[cfg_attr(not(debug_assertions), expect(unused_variables))]
 pub extern "C" fn alvr_dbg_decoder(message: *const c_char) {
-    alvr_common::dbg_decoder!("{}", unsafe { CStr::from_ptr(message) }.to_str().unwrap())
+    alvr_common::dbg_decoder!("{}", unsafe { CStr::from_ptr(message) }.to_str().unwrap());
 }
 
 #[unsafe(no_mangle)]

@@ -333,6 +333,7 @@ name = "alvr_filesystem"
 version = "21.0.0-dev17"
 dependencies = [
  "dirs",
+ "serde_json",
 ]
 
 [[package]]

@@ -97,7 +97,12 @@ impl EyeTrackedFoveation {
         {
             let mut boundaries = [(Vec2::ZERO, 0.0); 8];
             let ray = direction / -direction.z;
-            for (boundaries, view) in boundaries.chunks_exact_mut(4).zip(view_params) {
+            for (boundaries, view) in boundaries
+                .as_chunks_mut::<4>()
+                .0
+                .iter_mut()
+                .zip(view_params)
+            {
                 let lower = Vec2::new(view.fov.left.tan(), view.fov.down.tan());
                 let upper = Vec2::new(view.fov.right.tan(), view.fov.up.tan());
                 let margin = (upper - lower) * center_size * 0.5;

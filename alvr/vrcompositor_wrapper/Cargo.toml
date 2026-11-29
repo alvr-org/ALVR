@@ -10,6 +10,8 @@ alvr_common.workspace = true
 alvr_filesystem.workspace = true
 
 [build-dependencies]
+alvr_filesystem.workspace = true
+
 xshell = "0.2"
 
 [target.'cfg(target_os = "linux")'.dependencies]

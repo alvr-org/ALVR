@@ -122,17 +122,9 @@ impl StreamContext {
             && xr_exts.fb_foveation.is_some()
             && xr_exts.fb_foveation_configuration.is_some()
         {
-            let level;
-            let dynamic;
-            match config.mode {
-                ClientsideFoveationMode::Static { level: lvl } => {
-                    level = lvl;
-                    dynamic = false;
-                }
-                ClientsideFoveationMode::Dynamic { max_level } => {
-                    level = max_level;
-                    dynamic = true;
-                }
+            let (level, dynamic) = match config.mode {
+                ClientsideFoveationMode::Static { level } => (level, false),
+                ClientsideFoveationMode::Dynamic { max_level } => (max_level, true),
             };
 
             xr_session

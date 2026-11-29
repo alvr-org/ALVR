@@ -103,7 +103,11 @@ impl MotionTrackerBD {
                 connect_state.tracker_count = 3
             }
 
-            for i in 0..connect_state.tracker_count as usize {
+            for serial in connect_state
+                .serials
+                .iter()
+                .take(connect_state.tracker_count as usize)
+            {
                 let mut location = MotionTrackerLocationsBD {
                     serial: MotionTrackerSerialBD { serial: [0; 24] },
                     local_pose: MotionTrackerLocationBD {
@@ -126,7 +130,7 @@ impl MotionTrackerBD {
                 super::xr_res((self.get_motion_tracker_locations)(
                     self.session.instance().as_raw(),
                     time,
-                    &connect_state.serials[i],
+                    serial,
                     &mut location,
                 ))?;
 

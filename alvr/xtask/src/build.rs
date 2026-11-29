@@ -218,7 +218,7 @@ pub fn build_streamer(
         )
         .unwrap();
         sh.copy_file(
-            artifacts_dir.join("alvr_drm_lease_shim.so"),
+            afs::target_dir().join("alvr_drm_lease_shim.so"),
             build_layout.drm_lease_shim(),
         )
         .unwrap();

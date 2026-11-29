@@ -137,8 +137,7 @@ impl StatisticsTab {
             "Latency",
             0.0..=(data.quantile(UPPER_QUANTILE) * 1.2) as f32 * 1000.0,
             |painter, to_screen_trans| {
-                for i in 0..GRAPH_HISTORY_SIZE {
-                    let stats = &self.history[i];
+                for (i, stats) in self.history.iter().enumerate() {
                     let mut offset = 0.0;
                     for (value, color) in &[
                         (stats.game_time_s, graph_colors::RENDER_EXTERNAL),
@@ -285,8 +284,8 @@ impl StatisticsTab {
                 let mut requested_bitrate = Vec::with_capacity(GRAPH_HISTORY_SIZE);
                 let mut recorded_throughput = Vec::with_capacity(GRAPH_HISTORY_SIZE);
                 let mut recorded_bitrate = Vec::with_capacity(GRAPH_HISTORY_SIZE);
-                for i in 0..GRAPH_HISTORY_SIZE {
-                    let d = &self.history[i].bitrate_directives;
+                for (i, stats) in self.history.iter().enumerate() {
+                    let d = &stats.bitrate_directives;
 
                     if let Some(value) = d.scaled_calculated_throughput_bps {
                         scaled_calculated.push(to_screen_trans * pos2(i as f32, value / 1e6))
@@ -308,11 +307,10 @@ impl StatisticsTab {
                     }
                     requested_bitrate
                         .push(to_screen_trans * pos2(i as f32, d.requested_bitrate_bps / 1e6));
-                    recorded_throughput.push(
-                        to_screen_trans * pos2(i as f32, self.history[i].throughput_bps / 1e6),
-                    );
+                    recorded_throughput
+                        .push(to_screen_trans * pos2(i as f32, stats.throughput_bps / 1e6));
                     recorded_bitrate
-                        .push(to_screen_trans * pos2(i as f32, self.history[i].bitrate_bps / 1e6));
+                        .push(to_screen_trans * pos2(i as f32, stats.bitrate_bps / 1e6));
                 }
 
                 draw_lines(

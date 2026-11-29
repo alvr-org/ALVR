@@ -7,3 +7,6 @@ license.workspace = true
 
 [dependencies]
 dirs = "6"
+
+[build-dependencies]
+serde_json = "1"

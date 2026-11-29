@@ -15,17 +15,7 @@ pub fn dynlib_fname(name: &str) -> String {
 }
 
 pub fn target_dir() -> PathBuf {
-    // use `.parent().unwrap()` instead of `../` to maintain canonicalized form
-    Path::new(env!("OUT_DIR"))
-        .parent()
-        .unwrap()
-        .parent()
-        .unwrap()
-        .parent()
-        .unwrap()
-        .parent()
-        .unwrap()
-        .to_owned()
+    PathBuf::from(env!("ALVR_TARGET_DIR"))
 }
 
 pub fn workspace_dir() -> PathBuf {

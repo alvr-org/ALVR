@@ -493,7 +493,9 @@ fn foveated_encoding_data(
     );
 
     for (uniforms, center_shift) in eye_uniforms
-        .chunks_exact_mut(FOVEATION_EYE_UNIFORM_VEC4_COUNT)
+        .as_chunks_mut::<FOVEATION_EYE_UNIFORM_VEC4_COUNT>()
+        .0
+        .iter_mut()
         .zip(center_shifts)
     {
         let c1 = (edge_ratio - 1.) * c0 * (center_shift + 1.) / edge_ratio;
@@ -513,9 +515,7 @@ fn foveated_encoding_data(
         let c_right = (c2 * edge_ratio - c2) * (c1 - hi_bound_c + c2 * hi_bound_c)
             / (edge_ratio * (1. - hi_bound_c) * (1. - hi_bound_c));
 
-        let [center, bounds, left, right, right_curve] = uniforms else {
-            unreachable!("foveation eye uniform chunk must contain five vectors");
-        };
+        let [center, bounds, left, right, right_curve] = uniforms;
         *center = Vec4::new(c1.x, c1.y, c2.x, c2.y);
         *bounds = Vec4::new(lo_bound.x, lo_bound.y, hi_bound.x, hi_bound.y);
         *left = Vec4::new(a_left.x, a_left.y, b_left.x, b_left.y);
@@ -532,10 +532,12 @@ fn foveation_uniform_bytes(
     let mut bytes = [0; FOVEATION_UNIFORM_SIZE];
 
     for (chunk, value) in bytes
-        .chunks_exact_mut(mem::size_of::<f32>())
+        .as_chunks_mut::<{ mem::size_of::<f32>() }>()
+        .0
+        .iter_mut()
         .zip(uniforms.iter().flat_map(|value| value.to_array()))
     {
-        chunk.copy_from_slice(&value.to_ne_bytes());
+        *chunk = value.to_ne_bytes();
     }
 
     bytes

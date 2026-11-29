@@ -201,8 +201,11 @@ fn downmix_audio(data: Vec<u8>, in_channels: u16, out_channels: u16) -> Vec<u8> 
     if in_channels == out_channels {
         data
     } else if in_channels == 1 && out_channels == 2 {
-        data.chunks_exact(2)
-            .flat_map(|c| vec![c[0], c[1], c[0], c[1]])
+        data.as_chunks::<2>()
+            .0
+            .iter()
+            .flat_map(|&sample| [sample, sample])
+            .flatten()
             .collect()
     } else {
         let channels = match in_channels {
@@ -287,12 +290,11 @@ pub fn record_audio_blocking(
             move |data, _| {
                 let data = if config.sample_format() == SampleFormat::F32 {
                     data.bytes()
-                        .chunks_exact(4)
-                        .flat_map(|b| {
-                            f32::from_ne_bytes([b[0], b[1], b[2], b[3]])
-                                .to_sample::<i16>()
-                                .to_ne_bytes()
-                                .to_vec()
+                        .as_chunks::<4>()
+                        .0
+                        .iter()
+                        .flat_map(|&bytes| {
+                            f32::from_ne_bytes(bytes).to_sample::<i16>().to_ne_bytes()
                         })
                         .collect()
                 } else {
@@ -392,8 +394,10 @@ pub fn receive_samples_loop(
         let (_, packet) = data.get()?;
 
         let new_samples = packet
-            .chunks_exact(2)
-            .map(|c| i16::from_ne_bytes([c[0], c[1]]).to_sample::<f32>())
+            .as_chunks::<2>()
+            .0
+            .iter()
+            .map(|&bytes| i16::from_ne_bytes(bytes).to_sample::<f32>())
             .collect::<Vec<_>>();
 
         let mut sample_buffer_ref = sample_buffer.lock();

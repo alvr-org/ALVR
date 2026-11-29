@@ -1,10 +1,8 @@
 #[cfg(target_os = "linux")]
 fn main() {
-    use std::{env, path::PathBuf};
     use xshell::{Shell, cmd};
 
-    let out_dir = PathBuf::from(env::var("OUT_DIR").unwrap());
-    let target_dir = out_dir.join("../../..");
+    let target_dir = alvr_filesystem::target_dir();
 
     let sh = Shell::new().unwrap();
     let command = format!(

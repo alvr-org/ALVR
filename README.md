@@ -28,6 +28,8 @@ This is a fork of [ALVR](https://github.com/polygraphene/ALVR).
 \** Works on some smartphones, but has not been extensively tested.
 \*** Temporarily removed, last supported on version [20.14.1](https://github.com/alvr-org/ALVR/releases/tag/v20.14.1).
 
+#### OS Compatibility
+
 |     PC OS      |                                    Support                                    |
 | :------------: | :---------------------------------------------------------------------------: |
 | Windows 10/11  | :heavy_check_mark: ([store link](https://store.steampowered.com/app/3312710)) |
@@ -35,17 +37,28 @@ This is a fork of [ALVR](https://github.com/polygraphene/ALVR).
 |     Linux      |                             :heavy_check_mark:****                            |
 |     macOS      |                                      :x:                                      |
 
+#### GPU Compatibility
+
+|  Vendor  |                       Minimum Required                       |
+| :------: | :----------------------------------------------------------: |
+|  NVIDIA  |  GTX 10 series or newer                                      |
+|   AMD    |  Radeon HD 7000 Series or newer                              |
+|  Intel   |  Tiger Lake Intel Xe Graphics Gen12 Xe-LP iGPU, Arc or newer |
+
+> [!WARNING]
+> On laptops with both an integrated GPU (Intel or AMD iGPU) and a dedicated GPU (NVIDIA GTX/RTX, AMD HD/R5/R7), make sure to assign the dedicated GPU (or "high performance graphics adapter") to ALVR and SteamVR for the best performance and compatibility.  
+> (NVIDIA: Nvidia Control Panel → 3D Settings → Application Settings; AMD: similar method)
+
+
 \**** Please check the wiki for detailed compatibility information.
 
 ### Requirements
 
 -   A supported standalone VR headset (see compatibility table above).
 -   SteamVR.
--   A high-end gaming PC:
-    -   See the OS compatibility table above.
-    -   NVIDIA GPU with NVENC support (GTX 1000 series or newer), an AMD GPU with AMF VCE support, or an INTEL GPU with VPL support (Arc, Tiger Lake or newer), with the latest drivers.
-    -   On laptops with both an integrated GPU (Intel HD, AMD iGPU) and a dedicated GPU (NVIDIA GTX/RTX, AMD HD/R5/R7), make sure to assign the dedicated GPU (or "high performance graphics adapter") to ALVR and SteamVR for the best performance and compatibility.  
-        (NVIDIA: Nvidia Control Panel → 3D Settings → Application Settings; AMD: similar method)
+-   A gaming PC or Laptop:
+    -   See the [OS compatibility table](#os-compatibility) above.
+    -   NVIDIA GPU with NVENC support, an AMD GPU with AMF VCE support, or an Intel GPU with VPL support, with the latest drivers. See the [specific models](#gpu-compatibility) above.
 
 -   Network:
     -   802.11ac 5 GHz Wi-Fi for the headset, and wired Ethernet for the PC is recommended.

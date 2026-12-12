@@ -372,8 +372,8 @@ impl DataSources {
                                 ServerRequest::InsertIdr => post("insert-idr"),
                                 ServerRequest::StartRecording => post("recording/start"),
                                 ServerRequest::StopRecording => post("recording/stop"),
-                                ServerRequest::RestartSteamvr => post("restart-steamvr"),
-                                ServerRequest::ShutdownSteamvr => post("shutdown-steamvr"),
+                                ServerRequest::RestartSteamvr => post("steamvr/restart"),
+                                ServerRequest::ShutdownSteamvr => post("steamvr/shutdown"),
                             }
                         }
                     }

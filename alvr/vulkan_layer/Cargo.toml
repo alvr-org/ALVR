@@ -16,4 +16,4 @@ alvr_filesystem.workspace = true
 bindgen = "0.72"
 cc = { version = "1", features = ["parallel"] }
 pkg-config = "0.3"
-walkdir = "2"
+walkdir = "3"
